@@ -1,31 +1,13 @@
-<?php
-$page = "home";
-$heading = "Synapse Digital Health";
-$credits = 'Credits: hero photo by <a
-                href="https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/">Gustavo Fring on Pexels</a>;
-            logo created by Abrar Salahuddin using GIMP. ChatGPT was used as a supporting tool
-            for code review and styling. The student team reviewed and tested all work.';
-            require_once "settings.php";
-
-$jobs = [];
-$total = 0;
-if ($conn) {
-    $result = mysqli_query($conn, "SELECT job_ref, title, employment, location, closing_date FROM jobs ORDER BY employment, title");
-    if ($result) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $jobs[$row['employment']][] = $row;
-            $total++;
-        }
-    }
-    mysqli_close($conn);
-}
-?>
 <!DOCTYPE html>
 <!--
-filename: index.php
+filename: index.html
 author: Abrar Salahuddin
 created: October 2026
+<<<<<<< HEAD:index.php
 last modified: 30 Nov 2026
+=======
+last modified: 1 Nov 2026
+>>>>>>> fff5361dd49c83b32dded82f1e777c31a9eb7af3:index.html
 description: Home page for Synapse Digital Health (G01) - company intro, job search box and vacancies table
 sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (free licence): https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/. Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code review and styling suggestions; the team reviewed and tested all work.
 -->
@@ -43,7 +25,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <!-- Internal CSS: page-specific tweaks that only apply to the home page -->
     <style>
@@ -65,7 +47,23 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Header: logo, company name, slogan and the main navigation shared by all pages -->
-    <?php include "header.inc"; ?>
+    <header>
+        <img src="images/Synapse-logo.png" alt="Synapse logo" class="brand-logo">
+        <div class="header-title">
+            <h1>Synapse Digital Health</h1>
+            <p class="tagline">Healthcare that fits in your pocket.</p>
+        </div>
+
+        <!-- aria-current marks the page the user is on -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="apply.html">Apply</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main id="main-content">
 
@@ -88,7 +86,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
                         Our roles support <strong>flexible and remote work</strong>.
                     </p>
 
-                    <a class="button-link" href="jobs.php#vacancies-heading">View open roles</a>
+                    <a class="button-link" href="jobs.html#vacancies-heading">View open roles</a>
                 </div>
 
                 <!-- Hero image with caption; width/height set to stop layout shift while loading -->
@@ -108,14 +106,18 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
             <li>Accessible Design</li>
         </ul>
 
+<<<<<<< HEAD:index.php
         <!-- Job search: GET form sends the keyword (search) to jobs.php -->
+=======
+        <!-- Job search: GET form sends the keyword to jobs.html (static site, no JavaScript) -->
+>>>>>>> fff5361dd49c83b32dded82f1e777c31a9eb7af3:index.html
         <section aria-labelledby="search-heading">
             <h2 id="search-heading">Find a Job</h2>
             <div class="inner">
                 <p>Enter a job keyword, then continue to the Jobs page
                     to review our open positions.</p>
 
-                <form action="jobs.php" method="get" role="search">
+                <form action="jobs.html" method="get" role="search">
                     <label for="job-search">Job title or keyword</label>
                     <div class="search-row">
                         <input type="search" id="job-search" name="search" placeholder="For example: developer" required>
@@ -134,52 +136,63 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
                     <table>
                         <caption>Open Positions at Synapse</caption>
                         <thead>
-    <tr>
-        <th scope="col" rowspan="2">Work Type</th>
-        <th scope="colgroup" colspan="3">Position Details</th>
-        <th scope="col" rowspan="2">Closing Date</th>
-    </tr>
-    <tr>
-        <th scope="col">Reference</th>
-        <th scope="col">Position</th>
-        <th scope="col">Location</th>
-    </tr>
-</thead>
-<tbody>
-<?php if (empty($jobs)): ?>
-    <tr><td colspan="5">No vacancies are available right now.</td></tr>
-<?php endif; ?>
-<?php foreach ($jobs as $type => $rows): ?>
-    <?php foreach ($rows as $i => $job): ?>
-    <tr>
-        <?php if ($i === 0): ?>
-        <th scope="rowgroup" rowspan="<?= count($rows) ?>"><?= htmlspecialchars($type) ?></th>
-        <?php endif; ?>
-        <td><?= htmlspecialchars($job['job_ref']) ?></td>
-        <td><?= htmlspecialchars($job['title']) ?></td>
-        <td><?= htmlspecialchars($job['location']) ?></td>
-        <td><?= htmlspecialchars(date('j M Y', strtotime($job['closing_date']))) ?></td>
-    </tr>
-    <?php endforeach; ?>
-<?php endforeach; ?>
-</tbody>
-<tfoot>
-    <tr>
-        <th scope="row" colspan="4">Total Vacancies</th>
-        <td><?= $total ?></td>
-    </tr>
-</tfoot>
+                            <tr>
+                                <th scope="col" rowspan="2">Team</th>
+                                <th scope="colgroup" colspan="2">Position Details</th>
+                                <th scope="col" rowspan="2">Openings</th>
+                            </tr>
+                            <tr>
+                                <th scope="col">Position</th>
+                                <th scope="col">Work Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="rowgroup" rowspan="2">Patient Platforms</th>
+                                <td>Front-End Web Developer (FE001)</td>
+                                <td>Full-time</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>UX Designer – Patient Experience (UX002)</td>
+                                <td>Full-time</td>
+                                <td>1</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row" colspan="3">Total Openings</th>
+                                <td>2</td>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
-                <p>Read the full descriptions for the <a href="jobs.php#frontend">Front-End Web Developer</a>
-                    and <a href="jobs.php#ux">UX Designer</a> roles and use the reference number when applying.</p>
+                <p>Read the full descriptions for the <a href="jobs.html#frontend">Front-End Web Developer</a>
+                    and <a href="jobs.html#ux">UX Designer</a> roles and use the reference number when applying.</p>
             </div>
         </section>
 
     </main>
 
     <!-- Footer: Acknowledgement of Country, project links (Jira, GitHub, live site, email) and credits -->
-    <?php include "footer.inc"; ?>
+    <footer>
+        <p>Synapse acknowledges the Wurundjeri Woi Wurrung and Bunurong peoples of the Kulin Nation,
+            the Traditional Custodians of the lands on which our Melbourne team works,
+            and pays respect to Elders past and present.</p>
+
+        <p>
+            <a href="https://Synapse2026.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog">Jira</a> |
+            <a href="https://github.com/106214603ysf/Synpase-Web-Technology-Project">GitHub Repository</a> |
+            <a href="https://106214603ysf.github.io/Synpase-Web-Technology-Project/index.html">Live Site</a> |
+            <a href="mailto:info@Synapse-health.com">Email</a>
+        </p>
+
+        <p>&copy; 2026 Synapse Digital Health</p>
+        <small>Credits: hero photo by <a
+                href="https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/">Gustavo Fring on Pexels</a>;
+            logo created by Abrar Salahuddin using GIMP. ChatGPT was used as a supporting tool
+            for code review and styling. The student team reviewed and tested all work.</small>
+    </footer>
 </body>
 
 </html>

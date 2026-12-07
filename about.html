@@ -1,13 +1,6 @@
-<?php
-$page = "about";
-require_once "settings.php";
-$heading = "About Synapse";
-$credits = 'Credits: group photo taken by the team; logo created by Abrar Salahuddin using GIMP. ChatGPT was used
-            as a supporting tool for code review and styling. The student team reviewed and tested all work.';
-?>
 <!DOCTYPE html>
 <!--
-filename: about.php
+filename: about.html
 author: Abdullah Maithalouni
 created: October 2026
 last modified: 1 Nov 2026
@@ -50,7 +43,23 @@ sources: Quotes chosen by each member. Group photo taken by the team. Logo creat
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Header: logo, page title, slogan and shared main navigation -->
-    <?php include "header.inc"; ?>
+    <header>
+        <img src="images/Synapse-logo.png" alt="Synapse logo" class="brand-logo">
+
+        <div class="header-title">
+            <h1>About Synapse</h1>
+            <p class="tagline">Healthcare that fits in your pocket.</p>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="apply.html">Apply</a></li>
+                <li><a href="about.html" aria-current="page">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main id="main-content">
 
@@ -75,25 +84,36 @@ sources: Quotes chosen by each member. Group photo taken by the team. Logo creat
             <h2 id="contributions-heading">Member Contributions</h2>
             <div class="inner">
                 <dl>
-                        <?php
-                        $members = [];
+                    <dt>Amani Aly <span class="student-id">106212283</span></dt>
+                    <dd>
+                        Group Leader. Developed the Apply page, proposed the overall website
+                        design concept, created and assigned Jira tasks, monitored team progress,
+                        and reviewed everyone's work to ensure project requirements were met.
+                        Also contributed to the CSS styling.
+                    </dd>
 
-                        if ($conn) {
-                            $result = mysqli_query($conn, "SELECT * FROM about ORDER BY id");
-                            while ($row = mysqli_fetch_assoc($result)) {
-                                $members[] = $row;
-                            }
+                    <dt>Abdullah Maithalouni <span class="student-id">106194323</span></dt>
+                    <dd>
+                        Communication Representative. Developed the About page, contributed
+                        significantly to the website's CSS design and styling, and reviewed
+                        other pages to maintain consistency. Also supported communication
+                        between team members.
+                    </dd>
 
-                            foreach ($members as $m) {
-                                echo '<dt>' . htmlspecialchars($m["member_name"]) . ' <span class="student-id">' . htmlspecialchars($m["student_id"]) . '</span></dt>';
-                                echo '<dd><strong>Project 1:</strong> ' . htmlspecialchars($m["part1_contribution"]) . '</dd>';
-                                echo '<dd><strong>Project 2:</strong> ' . htmlspecialchars($m["part2_contribution"]) . '</dd>';
-                            }
-                        } else {
-                            echo '<dt>Error</dt><dd>Member details could not be loaded.</dd>';
-                        }
-                        ?>
-                        </dl>
+                    <dt>Youssof Hussein <span class="student-id">106214603</span></dt>
+                    <dd>
+                        Group Coordinator. Developed the Jobs page and inclusion statement,
+                        created the GitHub repository and Jira project, coordinated group
+                        activities, and contributed to the CSS styling.
+                    </dd>
+
+                    <dt>Abrar Salahuddin <span class="student-id">106716811</span></dt>
+                    <dd>
+                        General Secretary. Developed the Home page and job search feature,
+                        designed the company logo, recorded meeting discussions and decisions,
+                        maintained meeting notes, and contributed to the CSS styling.
+                    </dd>
+                </dl>
             </div>
         </section>
 
@@ -102,17 +122,23 @@ sources: Quotes chosen by each member. Group photo taken by the team. Logo creat
         <section aria-labelledby="quotes-heading">
             <h2 id="quotes-heading">Member Quotes</h2>
             <div class="inner">
+                <dl class="quotes">
+                    <dt>Amani Aly (Arabic)</dt>
+                    <dd lang="ar" dir="rtl">ارفع صوتك، قف بثبات، واترك أثراً.</dd>
+                    <dd><q>Be loud, stand tall, leave a mark.</q></dd>
 
-            <dl class="quotes">
-                <?php
-                foreach ($members as $m) {
-                    echo '<dt>' . htmlspecialchars($m["member_name"]) . ' (' . htmlspecialchars($m["quote_language"]) . ')</dt>';
-                    echo '<dd lang="' . htmlspecialchars($m["lang_code"]) . '" dir="rtl">' . htmlspecialchars($m["quote"]) . '</dd>';
-                    echo '<dd><q>' . htmlspecialchars($m["translation"]) . '</q></dd>';
-                }
-                ?>
-                </dl>    
+                    <dt>Abdullah Maithalouni (Arabic)</dt>
+                    <dd lang="ar" dir="rtl">تخشى الطبقة الحاكمة التعليم لأنه يجعل الطاعة مستحيلة.</dd>
+                    <dd><q>The ruling class fears education because it makes obedience impossible.</q></dd>
 
+                    <dt>Youssof Hussein (Arabic)</dt>
+                    <dd lang="ar" dir="rtl">ليس عليك أن ترى السلم كله، فقط خذ الخطوة الأولى.</dd>
+                    <dd><q>You don't have to see the whole staircase, just take the first step.</q></dd>
+
+                    <dt>Abrar Salahuddin (Urdu)</dt>
+                    <dd lang="ur" dir="rtl">جو لوگ کوشش کرتے رہتے ہیں وہ کبھی واقعی ہارتے نہیں۔</dd>
+                    <dd><q>Those who keep trying are never truly defeated.</q></dd>
+                </dl>
             </div>
         </section>
 
@@ -168,7 +194,22 @@ sources: Quotes chosen by each member. Group photo taken by the team. Logo creat
     </main>
 
     <!-- Footer: Acknowledgement of Country, project links (Jira, GitHub, live site, email) and credits -->
-    <?php include "footer.inc"; ?>
+    <footer>
+        <p>Synapse acknowledges the Wurundjeri Woi Wurrung and Bunurong peoples of the Kulin Nation,
+            the Traditional Custodians of the lands on which our Melbourne team works,
+            and pays respect to Elders past and present.</p>
+
+        <p>
+            <a href="https://Synapse2026.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog">Jira</a> |
+            <a href="https://github.com/106214603ysf/Synpase-Web-Technology-Project">GitHub Repository</a> |
+            <a href="https://106214603ysf.github.io/Synpase-Web-Technology-Project/index.html">Live Site</a> |
+            <a href="mailto:info@Synapse-health.com">Email</a>
+        </p>
+
+        <p>&copy; 2026 Synapse Digital Health</p>
+        <small>Credits: group photo taken by the team; logo created by Abrar Salahuddin using GIMP. ChatGPT was used
+            as a supporting tool for code review and styling. The student team reviewed and tested all work.</small>
+    </footer>
 </body>
 
 </html>
