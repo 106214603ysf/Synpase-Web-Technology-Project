@@ -25,7 +25,7 @@ if ($conn) {
 filename: index.php
 author: Abrar Salahuddin
 created: October 2026
-last modified: 29 Nov 2026
+last modified: 30 Nov 2026
 description: Home page for Synapse Digital Health (G01) - company intro, job search box and vacancies table
 sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (free licence): https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/. Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code review and styling suggestions; the team reviewed and tested all work.
 -->
