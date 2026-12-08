@@ -3,7 +3,7 @@
 filename: apply.html
 author: Amani Aly
 created: October 2026
-last modified: 1 Nov 2026
+last modified: December 2026
 description: Job application form for Synapse Digital Health - HTML5 validation, POST to formtest.php, Grid layout
 sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code review and styling suggestions; the team reviewed and tested all work.
 -->
@@ -13,13 +13,14 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Apply for a job at Synapse Digital Health using our online application form.">
-    <meta name="keywords" content="Synapse, apply, job application, FE001, UX002, healthcare technology">
+    <meta name="keywords" content="Synapse, apply, job application, FE001, UX002, DA003, healthcare technology">
     <meta name="author" content="Synapse group, COS10026">
     <title>Apply | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css?v=3">
+    <!-- Inter font from Google Fonts (set on the body in style.css) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
     <!-- Internal CSS: page-specific form styles (wide fields and focus border colour) -->
     <style>
@@ -36,9 +37,6 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
         .apply-page textarea:focus {
             border-color: #159dd1;
         }
-        * {
-  font-family: "Inter", sans-serif;
-}
     </style>
 </head>
 
@@ -46,15 +44,16 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
     <!-- Skip link: lets keyboard and screen-reader users jump past the navigation -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Header: logo, page title, slogan and shared main navigation -->
+    <!-- Header (shared by every page): logo, page heading, slogan and the main menu -->
     <header>
-        <img src="images/synapse-logo.png" alt="Synapse logo" class="brand-logo">
+        <a href="index.html" class="logo-link"><img src="images/synapse-logo.png" alt="Synapse Digital Health home" class="brand-logo" width="220" height="73"></a>
 
         <div class="header-title">
             <h1>Apply at Synapse</h1>
             <p class="tagline">Healthcare that fits in your pocket.</p>
         </div>
 
+        <!-- Main menu (shared by every page). aria-current marks the page the user is on. -->
         <nav aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -71,7 +70,8 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
             <h2 id="apply-heading">Apply for a Position</h2>
             <div class="inner">
                 <p>Read the <a href="jobs.html">Job Descriptions</a> and enter the five-character reference number
-                    (for example FE001 or UX002).</p>
+                    of the job you want: <strong>FE001</strong> (Front-End Web Developer), <strong>UX002</strong>
+                    (UX Designer) or <strong>DA003</strong> (Health Data Analyst).</p>
                 <!-- The star is decoration; the required attribute already tells screen readers -->
                 <p class="form-help">Fields marked <span class="required-star" aria-hidden="true">*</span> are
                     required.</p>
@@ -90,10 +90,16 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
                     <fieldset>
                         <legend>Job Information</legend>
                         <label for="job-ref">Job Reference Number <span class="required-star"
-                                aria-hidden="true">*</span></label>
-                        <!-- Pattern: exactly 5 letters or digits, matching references such as FE001 -->
-                        <input type="text" id="job-ref" name="job_ref" pattern="[A-Za-z0-9]{5}" maxlength="5"
-                            title="Enter exactly five letters or numbers" required>
+                                    aria-hidden="true">*</span></label>
+                        <!-- Pattern: only our real reference numbers are accepted (each is exactly 5 letters or digits).
+                             list="job-refs" suggests them as the applicant types (plain HTML, no JavaScript). -->
+                        <input type="text" id="job-ref" name="job_ref" pattern="FE001|UX002|DA003" maxlength="5"
+                            list="job-refs" title="Enter one of our job reference numbers: FE001, UX002 or DA003" required>
+                        <datalist id="job-refs">
+                            <option value="FE001">Front-End Web Developer</option>
+                            <option value="UX002">UX Designer – Patient Experience</option>
+                            <option value="DA003">Health Data Analyst</option>
+                        </datalist>
                     </fieldset>
 
                     <fieldset>
@@ -103,7 +109,7 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
                         <div class="fields-grid">
                             <div>
                                 <label for="first-name">First Name <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <!-- Pattern: letters only, maximum 20 -->
                                 <input type="text" id="first-name" name="first_name" pattern="[A-Za-z]{1,20}"
                                     maxlength="20" title="Letters only, maximum 20 characters" autocomplete="given-name"
@@ -112,7 +118,7 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
 
                             <div>
                                 <label for="last-name">Last Name <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <input type="text" id="last-name" name="last_name" pattern="[A-Za-z ]{1,20}"
                                     maxlength="20" title="Letters only, maximum 20 characters"
                                     autocomplete="family-name" required>
@@ -120,7 +126,7 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
 
                             <div>
                                 <label for="dob">Date of Birth (dd/mm/yyyy) <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <!-- Pattern: dd/mm/yyyy (day 01-31, month 01-12, four-digit year) -->
                                 <input type="text" id="dob" name="dob" placeholder="dd/mm/yyyy"
                                     pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Use dd/mm/yyyy"
@@ -133,9 +139,6 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
                                 <div class="choice-grid">
                                     <label><input type="radio" name="gender" value="Male" required> Male</label>
                                     <label><input type="radio" name="gender" value="Female"> Female</label>
-                                    <label><input type="radio" name="gender" value="Other"> Other</label>
-                                    <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to
-                                        say</label>
                                 </div>
                             </fieldset>
                         </div>
@@ -147,14 +150,14 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
                         <div class="fields-grid">
                             <div>
                                 <label for="street">Street Address <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <input type="text" id="street" name="street" maxlength="40" autocomplete="address-line1"
                                     required>
                             </div>
 
                             <div>
                                 <label for="suburb">Suburb/Town <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <input type="text" id="suburb" name="suburb" maxlength="40"
                                     autocomplete="address-level2" required>
                             </div>
@@ -176,7 +179,7 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
 
                             <div>
                                 <label for="postcode">Postcode <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <!-- Pattern: exactly 4 digits -->
                                 <input type="text" id="postcode" name="postcode" pattern="[0-9]{4}" maxlength="4"
                                     title="Enter exactly four digits" autocomplete="postal-code" required>
@@ -190,14 +193,19 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
                         <div class="fields-grid">
                             <div>
                                 <label for="email">Email Address <span class="required-star"
-                                        aria-hidden="true">*</span></label>
-                                <!-- type="email" gives built-in format checking -->
-                                <input type="email" id="email" name="email" autocomplete="email" required>
+                                            aria-hidden="true">*</span></label>
+                                <!-- Regular expression (Part 1 feedback): name@domain.ending
+                                     - the name part can have dots, but not at the start or end, or two in a row
+                                     - the domain is one or more words joined by dots (example.com, mail.example.com.au)
+                                     - the ending must be at least 2 letters (.com, .au) -->
+                                <input type="email" id="email" name="email" maxlength="100"
+                                    pattern="[A-Za-z0-9_%+\-]+(\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"
+                                    title="Enter a valid email address, for example name@example.com" autocomplete="email" required>
                             </div>
 
                             <div>
                                 <label for="phone">Phone Number <span class="required-star"
-                                        aria-hidden="true">*</span></label>
+                                            aria-hidden="true">*</span></label>
                                 <!-- Pattern: 8 to 12 digits -->
                                 <input type="tel" id="phone" name="phone" pattern="[0-9]{8,12}" minlength="8"
                                     maxlength="12" title="Enter 8 to 12 digits" autocomplete="tel" required>
@@ -207,10 +215,10 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
 
                     <fieldset>
                         <legend>Skills</legend>
-                        <p>Select the skills you have (Accessibility is required because both roles list it as
+                        <p>Select the skills you have (Accessibility is required because every role lists it as
                             essential):</p>
 
-                        <!-- HTML-only forms cannot require "at least one" box, so required is on the skill both jobs need -->
+                        <!-- HTML-only forms cannot require "at least one" box, so required is on the skill every job needs -->
                         <div class="choice-grid">
                             <label><input type="checkbox" name="skills[]" value="HTML5"> HTML5</label>
                             <label><input type="checkbox" name="skills[]" value="CSS3"> CSS3</label>
@@ -238,7 +246,7 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
         </section>
     </main>
 
-    <!-- Footer: Acknowledgement of Country, project links (Jira, GitHub, live site, email) and credits -->
+    <!-- Footer (shared by every page): Acknowledgement of Country, project links, social media and credits -->
     <footer>
         <p>Synapse acknowledges the Wurundjeri Woi Wurrung and Bunurong peoples of the Kulin Nation,
             the Traditional Custodians of the lands on which our Melbourne team works,
@@ -247,14 +255,31 @@ sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code 
         <p>
             <a href="https://synapse2026.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog">Jira</a> |
             <a href="https://github.com/106214603ysf/Synpase-Web-Technology-Project">GitHub Repository</a> |
-            <a href="https://106214603ysf.github.io/Synpase-Web-Technology-Project/index.html">Live Site</a> |
+            <a href="https://106214603ysf.github.io/Synpase-Web-Technology-Project/">Live Site</a> |
             <a href="mailto:info@synapse-health.com">Email</a>
         </p>
 
+        <!-- Social media (improvement after Part 1 feedback) -->
+        <p class="social">Follow us on Instagram:
+            <a href="https://www.instagram.com/synapsedigitalhealth/">@synapsedigitalhealth</a></p>
+
         <p>&copy; 2026 Synapse Digital Health</p>
-        <small>Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT was used as a supporting tool
-            for code review and styling. The student team reviewed and tested all work.</small>
+        <p class="credits"><small>Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Claude were used as supporting tools for code review and styling. The student team reviewed and tested all work.</small></p>
     </footer>
+
+    <!-- Live chat assistant (improvement after Part 1 feedback). Loads the Tawk.to chat widget, a third-party
+         service. This is the only script on the site and every page works fully without it. -->
+    <script>
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = "https://embed.tawk.to/6b16945df535e541cf2e4c13/1k98373sm";
+            s1.charset = "UTF-8";
+            s1.setAttribute("crossorigin", "*");
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
 </body>
 
 </html>
